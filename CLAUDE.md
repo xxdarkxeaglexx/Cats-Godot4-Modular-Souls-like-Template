@@ -8,6 +8,19 @@
 - Free tools only. Godot 4.3 only. Single-player only.
 - Never claim something works until it is tested. Say what was checked, and what only I can judge by playing.
 
+### My Build & Test Workflow
+- I do NOT open the Godot editor app. It is too hard to use with only a touchscreen.
+- Never tell me to open, click, or drag things in the Godot editor.
+- How a change gets to me:
+  1. Claude writes the files and pushes them to GitHub.
+  2. I give the files to Muse (another AI agent).
+  3. Muse gives me back a web link (Vercel) or an Android APK.
+  4. I play-test on my phone.
+- Because of this, Claude must do all scene, node, and Inspector setup inside the files (`.tscn`, `.tres`, `project.godot`). Do not leave manual editor steps for me.
+- If a setup step truly cannot be done in files, write it as a clear note for Muse, not for me.
+- Before each handoff, try to run the project here with free Godot 4.3 (headless) to catch errors. Report what passed and what failed.
+- At the end of each task, list exactly which files changed, so I know what to give Muse.
+
 ## 1. Project Overview
 - **Title:** Malvern (GTA-inspired open-world action/sandbox)
 - **Genre & Tone:** Third-person 3D open-world crime & sandbox (early-2000s PS2 style) — gritty, reactive, high-stakes street sandbox with systemic world responses and distinct urban/suburban/industrial districts.
@@ -69,7 +82,7 @@ Follow this layout when creating or moving files:
   - Public functions, signals, and data formats.
   - Wait for my OK if the change touches several core systems or changes save/world formats.
 - **No Placeholders or Truncation:** Never write `# TODO`, `... existing code ...`, or partial stubs. Always give complete, drop-in files.
-- **Scene, Physics & Inspector Setup:** When a script needs exported variables, physics layers/masks, road/nav nodes, input actions, or a node tree, list them in a "Scene / Inspector Setup" section under the code, as big simple numbered steps.
+- **Scene, Physics & Inspector Setup:** When a script needs exported variables, physics layers/masks, road/nav nodes, input actions, or a node tree, set them up directly in the `.tscn` / `.tres` / `project.godot` files. Then list what was set in a short "Scene / Inspector Setup" section, so Muse and future sessions can check it.
 - **Save & World State Integrity:** When changing player stats, vehicles, inventory, discovered areas, or mission progress, keep old saves working or give a clear migration step.
 - **Session Handoff:** At the end of a milestone, or when asked to wrap up, update HANDOFF.md with: (a) what was added or refactored, (b) known bugs or performance problems, (c) the next milestone.
 

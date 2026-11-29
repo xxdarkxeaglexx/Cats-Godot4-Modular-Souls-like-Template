@@ -12,4 +12,4 @@
 - None logged yet. Nothing has been play-tested.
 
 ## Next Milestone
-- Phase 1: open the project in Godot 4.3 and confirm it runs. Then plan the EventBus and ObjectPool.
+- Phase 1: Claude runs the project headless in Godot 4.3 here and fixes any errors. Then hand it to Muse for a web link/APK test. Then plan the EventBus and ObjectPool.
