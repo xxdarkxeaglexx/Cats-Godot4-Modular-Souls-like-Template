@@ -1,0 +1,6 @@
+Scenery models from Poly Haven (https://polyhaven.com), license CC0 (free for any use, no credit required).
+- Gothic Statue: https://polyhaven.com/a/gothic_statue
+- Large Iron Gate: https://polyhaven.com/a/large_iron_gate
+- Wooden Barrels 01: https://polyhaven.com/a/wooden_barrels_01
+- Wooden Lantern 01: https://polyhaven.com/a/wooden_lantern_01
+Downloaded at 1k texture size to stay light on phones.
