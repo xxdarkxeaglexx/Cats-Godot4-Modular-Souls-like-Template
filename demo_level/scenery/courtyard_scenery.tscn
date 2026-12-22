@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/scenery/gothic_statue/gothic_statue_1k.gltf" id="1_statue"]
+[ext_resource type="PackedScene" path="res://assets/scenery/large_iron_gate/large_iron_gate_1k.gltf" id="2_gate"]
+[ext_resource type="PackedScene" path="res://assets/scenery/wooden_barrels_01/wooden_barrels_01_1k.gltf" id="3_barrels"]
+[ext_resource type="PackedScene" path="res://assets/scenery/wooden_lantern_01/wooden_lantern_01_1k.gltf" id="4_lantern"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_statue"]
+size = Vector3(1.5, 1.75, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate"]
+size = Vector3(2.95, 2.95, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_barrels"]
+size = Vector3(0.8, 1, 0.9)
+
+[node name="CourtyardScenery" type="Node3D"]
+
+[node name="GothicStatue" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.7, 0, 6.5)
+
+[node name="Model" parent="GothicStatue" instance=ExtResource("1_statue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GothicStatue"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, -0.68)
+shape = SubResource("BoxShape3D_statue")
+
+[node name="IronGate" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -13.9, 0, 6.5)
+
+[node name="Model" parent="IronGate" instance=ExtResource("2_gate")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IronGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.475, 0)
+shape = SubResource("BoxShape3D_gate")
+
+[node name="Barrels" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, -1.6)
+
+[node name="Model" parent="Barrels" instance=ExtResource("3_barrels")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Barrels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_barrels")
+
+[node name="Lantern" type="Node3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -12.9, 0.23, 4.9)
+
+[node name="Model" parent="Lantern" instance=ExtResource("4_lantern")]
+
+[node name="Glow" type="OmniLight3D" parent="Lantern"]
+transform = Transform3D(0.666667, 0, 0, 0, 0.666667, 0, 0, 0, 0.666667, 0, 0.1, 0)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 1.5
+omni_range = 4.0
